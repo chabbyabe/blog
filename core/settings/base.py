@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     "blog",
     "home",
     "search",
+    "magic_link",
     "wagtail.contrib.forms",
     "wagtail.contrib.redirects",
     "wagtail.embeds",
@@ -183,3 +184,16 @@ WAGTAILDOCS_EXTENSIONS = ['csv', 'docx', 'key', 'odt', 'pdf', 'pptx', 'rtf', 'tx
 
 # Maximum upload size for documents in bytes.
 WAGTAILDOCS_MAX_UPLOAD_SIZE = 10 * 1024 * 1024  # 10MB
+
+MAGIC_LINK = {
+    "DEFAULT_REDIRECT": "/",
+}
+
+MAGIC_LINK_PUBLIC_BASE_URL = "http://localhost:3000/"
+MAGIC_LINK_FRONTEND_BASE_URL = "http://localhost:3000/"
+MAGIC_LINK_JWT = {
+    "ALGORITHM": "HS256",
+    "EXPIRY_SECONDS": 300,
+    "AUDIENCE": "sample-site-react",
+    "ISSUER": "sample-site-blog",
+}

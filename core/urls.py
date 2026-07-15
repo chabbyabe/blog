@@ -2,6 +2,7 @@ from django.conf import settings
 from django.urls import include, path
 from django.contrib import admin
 
+from blog import views as blog_views
 from wagtail.admin import urls as wagtailadmin_urls
 from wagtail import urls as wagtail_urls
 from wagtail.documents import urls as wagtaildocs_urls
@@ -12,6 +13,9 @@ urlpatterns = [
     path("django-admin/", admin.site.urls),
     path("admin/", include(wagtailadmin_urls)),
     path("documents/", include(wagtaildocs_urls)),
+    path("api/auth/me/", blog_views.magic_link_user_data, name="magic_link_user_data"),
+    path("magic-links/generate/", blog_views.generate_magic_link, name="generate_magic_link"),
+    path("magic-links/<uuid:token>/", blog_views.magic_link_login, name="magic_link"),
     path("search/", search_views.search, name="search"),
 ]
 

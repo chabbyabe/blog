@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Generate Magic Link{% endblock %}
+
+{% block content %}
+    <h1>Generate Magic Link</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Generate link</button>
+    </form>
+
+    {% if generated_link %}
+        <h2>Generated Link</h2>
+        <p><a href="{{ generated_link }}">{{ generated_link }}</a></p>
+    {% endif %}
+{% endblock %}
